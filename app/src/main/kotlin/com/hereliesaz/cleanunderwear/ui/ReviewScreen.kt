@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -165,7 +167,13 @@ private fun Header(
         // A rescan after a decision keeps the last list on screen; say it's being refreshed.
         if (loading && total > 0) LoadingCaption(stringResource(R.string.review_checking_again))
         AppCaption(stringResource(R.string.review_intro))
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        // Wraps: three labelled chips don't fit one row beside the rail, and a squeezed chip breaks its label per letter.
+        @OptIn(ExperimentalLayoutApi::class)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+            modifier = Modifier.fillMaxWidth()
+        ) {
             FilterChip(
                 selected = filter == SuspicionKind.BAD_MERGE,
                 onClick = { onFilter(SuspicionKind.BAD_MERGE) },
