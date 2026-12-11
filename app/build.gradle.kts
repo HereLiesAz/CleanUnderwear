@@ -175,8 +175,9 @@ dependencies {
     // BuildConfig.DEBUG), so a release compile needs the class too. Never attached in release.
     implementation(libs.okhttp.logging)
 
-    // In-app update check for Play installs (UpdateChecker)
-    implementation(libs.play.app.update.ktx)
+    // Shared channel-aware updater; existing UI owns the prompt and scheduling.
+    implementation("com.github.HereLiesAz.AzNavRail:aznavrail-updates-compat:7052fedf07d3235b74c4848ab5284031393c6d5b")
+    implementation("com.github.HereLiesAz.AzNavRail:aznavrail-updates-play-compat:7052fedf07d3235b74c4848ab5284031393c6d5b")
 
     // Thumb-Driven Navigation
     implementation(libs.aznavrail)

@@ -20,6 +20,7 @@ fun UpdateDialog(
     playWebUrl: String,
     onDismiss: () -> Unit
 ) {
+    if (update.channel == UpdateChannel.OTHER) return
     val context = LocalContext.current
     AppDialog(
         title = stringResource(R.string.update_title),
@@ -35,6 +36,7 @@ fun UpdateDialog(
             when (update.channel) {
                 UpdateChannel.PLAY -> stringResource(R.string.update_body_play, update.version, installed)
                 UpdateChannel.GITHUB -> stringResource(R.string.update_body_github, update.version, installed)
+                UpdateChannel.OTHER -> stringResource(R.string.update_store_managed)
             }
         )
     }
@@ -42,6 +44,7 @@ fun UpdateDialog(
 
 /** Opens the update's page: the Play Store app (or its web listing if absent), or the GitHub release. */
 fun openUpdate(context: Context, update: UpdateResult.Available, playWebUrl: String) {
+    if (update.channel == UpdateChannel.OTHER) return
     fun view(url: String) = context.startActivity(
         Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     )
