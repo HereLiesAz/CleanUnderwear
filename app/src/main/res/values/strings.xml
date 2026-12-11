@@ -708,6 +708,9 @@
     <string name="update_body_github">Version %1$s is out. You have %2$s. On the release page, download the file ending in .apk and open it to install; Android may ask you to allow installs from your browser.</string>
     <string name="update_channel_play">Google Play</string>
     <string name="update_channel_github">GitHub</string>
+    <string name="update_channel_other">your app store</string>
+    <string name="update_store_managed">Updates are managed by your app store</string>
+    <string name="update_check_unavailable">Update checking is unavailable for this build</string>
     <string name="update_failed_play">Google Play couldn\'t be reached</string>
     <string name="update_failed_github_code">GitHub answered %1$d</string>
     <string name="update_failed_github_reply">GitHub\'s reply couldn\'t be read</string>

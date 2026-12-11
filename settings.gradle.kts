@@ -16,6 +16,13 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        exclusiveContent {
+            forRepository { maven("https://raw.githubusercontent.com/HereLiesAz/AzNavRail/update-maven/") }
+            filter {
+                includeModule("com.github.HereLiesAz.AzNavRail", "aznavrail-updates-compat")
+                includeModule("com.github.HereLiesAz.AzNavRail", "aznavrail-updates-play-compat")
+            }
+        }
         // JitPack builds any GitHub repo on request: only the author's own libraries come from it.
         maven {
             url = uri("https://jitpack.io")
