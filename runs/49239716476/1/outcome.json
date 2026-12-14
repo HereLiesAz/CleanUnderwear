@@ -1,0 +1,24 @@
+{
+  "repository": "HereLiesAz/CleanUnderwear",
+  "repository_id": "1220715027",
+  "workflow_path": ".github/workflows/android-github-release.yml",
+  "execution_repository": "HereLiesAz/workflows",
+  "run_id": "49239716476",
+  "attempt": "1",
+  "created_at": "2026-12-14T07:57:46Z",
+  "conclusion": "failure",
+  "target_sha": "4eefa99470856b34ee156856b8163932ba2f1c93",
+  "target_ref": "main",
+  "event": "workflow_dispatch",
+  "archive": {
+    "status": "complete",
+    "bytes": 64366,
+    "parts": [
+      {
+        "name": "logs.zip",
+        "bytes": 64366,
+        "sha": "456277a5a63f5ec57cfce568a8f71d3146e0b82b"
+      }
+    ]
+  }
+}
