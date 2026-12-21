@@ -1,12 +1,12 @@
 # centralized-by: HereLiesAz/workflows
 # central-source-path: .github/workflows/android-ci.yml
-# central-source-sha256: d769951d5244ba47dafebf77fd433d8f68b15fe628ef430e45f37983400b1aba
+# central-source-sha256: 22de0841743db2654fadc968865eb89369cc0357b838e53d5d62f2350a4c9ed0
 # This file intentionally contains no repository secrets.
 # central-run-tracker: HereLiesAz/workflows
 name: Android CI
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
